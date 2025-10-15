@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // 自动调整Canvas大小以适应移动屏幕
+        window.addEventListener('load', function() {
+            const canvas = document.getElementById('gameCanvas');
+            const container = document.querySelector('.game-container');
+            const containerWidth = container.clientWidth;
+            const containerHeight = window.innerHeight * 0.7; // 使用屏幕高度的70%
+            
+            // 保持正方形网格
+            const gridSize = 20;
+            const maxWidth = Math.floor(containerWidth / gridSize) * gridSize;
+            const maxHeight = Math.floor(containerHeight / gridSize) * gridSize;
+            
+            // 设置Canvas大小
+            canvas.width = maxWidth;
+            canvas.height = maxHeight;
+        });
+    </script>
+</head>
+<body>
+    <div class="game-container">
+        <h1>贪吃蛇游戏</h1>
+        <div class="score-container">
+            <span>分数: <span id="score">0</span></span>
+            <span>最高分: <span id="high-score">0</span></span>
+        </div>
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+        <div class="controls">
+            <button id="startBtn">开始游戏</button>
+            <button id="pauseBtn" disabled>暂停</button>
+        </div>
+        <div class="instructions">
+            <p>使用方向键或下方按钮控制蛇的移动，空格键暂停/继续游戏</p>
+        </div>
+        <!-- 移动设备虚拟按钮 -->
+        <div class="mobile-controls">
+            <div class="control-row">
+                <button class="control-btn" data-direction="up">↑</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" data-direction="left">←</button>
+                <button class="control-btn" data-direction="down">↓</button>
+                <button class="control-btn" data-direction="right">→</button>
+            </div>
+        </div>
+        <div id="gameOver" class="game-over">
+            <h2>游戏结束</h2>
+            <p>最终分数: <span id="finalScore">0</span></p>
+            <button id="restartBtn">再来一局</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
